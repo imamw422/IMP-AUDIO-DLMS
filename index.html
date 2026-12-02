@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#121418">
+<title>IMP AUDIO DLMS 204 PRO</title>
+<style>
+:root{--bg:#0a0b0d;--p:#17191e;--t:#f0f4fa;--m:#9aa5b8;--a:#1e90ff;--a2:#7fd8ff;--g:#35e07a;--r:#ff3b3b;--w:#ffc531;--lcd:#061a30;--lcdb:#13487a;--fe:#ff2a2a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+body{background:#0a0b0d;color:var(--t);font:15px/1.35 system-ui,-apple-system,sans-serif;padding-bottom:88px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(#262a31,#121418);border-bottom:2px solid var(--a);display:flex;align-items:center;gap:8px;padding:10px 12px}
+header b{font-size:17px;font-style:italic;letter-spacing:1.2px;color:#fff;white-space:nowrap}header u{text-decoration:none;color:var(--fe);margin-right:3px}
+header #nm{flex:1;text-align:right;color:var(--a2);font:700 11.5px ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bleBtn{padding:7px 10px;border-radius:5px;border:1px solid #000;background:linear-gradient(#ff4d4d,#b81414);color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;flex:none;cursor:pointer}
+#bleBtn.on{background:linear-gradient(#28d068,#128a3e);box-shadow:0 0 10px #35e07a66}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:5px;background:#111317;border-top:2px solid var(--a);padding:7px 8px}
+nav button{flex:1;min-height:48px;padding:6px 2px;background:linear-gradient(#2b3038,#181b20);border:1px solid #000;border-radius:6px;color:var(--m);font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+nav button::before{content:'';display:block;width:20px;height:3px;margin:0 auto 5px;border-radius:2px;background:#0c2540}
+nav .on{color:#fff;background:linear-gradient(#343b47,#1f232b)}nav .on::before{background:var(--a2);box-shadow:0 0 8px var(--a)}
+main{width:100%;max-width:100%;margin:0;padding:10px}
+.c{padding:14px 12px;background:linear-gradient(#1c1f25,#13151a);border:1px solid #2a2f38;border-radius:9px;margin-bottom:14px}
+.t{margin:-14px -12px 13px;padding:10px 12px;background:linear-gradient(#2a2e36,#1b1e24);border-bottom:1px solid #000;border-radius:9px 9px 0 0;color:#cfe4f8;font-size:12.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.t::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a);flex:none}
+.t>*{margin-left:auto}
+.r{display:flex;align-items:center;gap:10px;margin:12px 0}.r label{width:62px;flex:none;color:var(--m);font-size:12.5px;font-weight:700}
+.r input{flex:1;min-width:0}
+.r output{width:78px;flex:none;text-align:right;background:var(--lcd);color:var(--a2);border:1px solid var(--lcdb);border-radius:5px;padding:8px 7px;font:700 13px ui-monospace,monospace}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:44px;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#07090c;border:1px solid #2b303a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:36px;margin-top:-14px;border-radius:6px;border:1px solid #000;background:linear-gradient(90deg,transparent 11px,var(--a) 11px 13px,transparent 13px),linear-gradient(#eef2f7,#7c8594);box-shadow:0 3px 7px #000}
+.btn{min-height:44px;padding:11px 12px;border-radius:6px;border:1px solid #000;background:linear-gradient(#303640,#1c1f26);color:#e1e7f0;font-size:12.5px;font-weight:800;text-transform:uppercase;box-shadow:inset 0 1px #ffffff20;cursor:pointer}
+.btn:active{transform:scale(0.97)}
+.btn.on{background:linear-gradient(#35a6ff,#0e66c4);color:#fff;box-shadow:0 0 10px #1e90ff88}
+.btn.m.on{background:linear-gradient(#ff6060,#c41818);box-shadow:0 0 10px #ff3b3b88}
+.sg{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0;align-items:center}
+.sg .btn{flex:1;min-width:54px;text-align:center}
+.mt{display:flex;align-items:center;gap:8px;margin:11px 0;font-size:12.5px;color:var(--m);width:100%}
+.mt .box{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.mt .leds{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:20px;padding:3px;background:#05080c;border:1px solid #2b323d;border-radius:5px;box-shadow:inset 0 1px 4px #000}
+.mt .leds i{display:block;height:100%;border-radius:1.5px;background:#161d26}
+.mt .leds i.g{background:#28e070;box-shadow:0 0 6px #28e07088}
+.mt .leds i.y{background:#ffc82c;box-shadow:0 0 6px #ffc82c88}
+.mt .leds i.r{background:#ff3838;box-shadow:0 0 8px #ff3838cc}
+.mt .leds i.pk{background:#ffffff;box-shadow:0 0 6px #ffffff}
+.mt .scl{display:flex;justify-content:space-between;font:600 9.5px ui-monospace,monospace;color:#78879c;padding:0 1px}
+.mt .scl span{width:auto;text-align:center}
+.mt > span{width:38px;flex:none;text-align:right;font:700 12.5px ui-monospace,monospace;color:#cfe4f8}
+.mt .l{width:16px;flex:none;text-align:left;font-weight:800;color:#fff}
+canvas{width:100%;height:175px;display:block;border-radius:6px;margin-bottom:10px;background:#051629;border:1px solid var(--lcdb)}
+.w{color:var(--w);font-size:12.5px;line-height:1.4}
+.lbox{display:flex;gap:12px;align-items:center;margin-top:10px}
+#lprev{width:140px;height:112px;border:2px solid var(--a);border-radius:6px;background:#000;flex:none}
+</style>
+</head>
+<body>
+<header><b><u>IMP</u>AUDIO</b><span id="nm">DISCONNECTED</span><button id="bleBtn">CONNECT BLE</button></header>
+<main id="v"></main>
+<nav id="nv"></nav>
+<script>
+const $=s=>document.querySelector(s),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+const FR=[16,20,25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,10000,12500,16000,18000,20000];
+const BC=['#ff5050','#ff8c1e','#ffd228','#50dc6e','#28d2c8','#508cff','#9664ff','#d25af0','#ff64aa'];
+const TH=['IMP RED','ICE LUXURY','UNGU - EMAS','MERAH - BIRU','MERAH - PUTIH','BIRU - KUNING'];
+const BW=[[.7071],[.5412,1.3066],[.5098,.6013,.8999,2.5629]],BE=[[.5773],[.5219,.8055],[.5060,.5612,.7109,1.2258]];
+let P={},ST={slots:[0,0,0,0,0],names:[],fw:'1.10',name:'IMP AUDIO'},U=[],PF=[],GR=[],VU=[],tab=0,ch=2,bd=0;
+let M=[-90,-90,-90,-90,-90,-90],D={},R=[],pend={},sending=0,rev=0;
+let vCur=[-90,-90,-90,-90,-90,-90],vPk=[-90,-90,-90,-90,-90,-90],vHold=[0,0,0,0,0,0];
+
+// --- MESIN WEB BLUETOOTH (NORDIC UART SERVICE) ---
+const NUS_SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const NUS_RX ='6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+const NUS_TX ='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+let bleDev=null,rxChar=null,txChar=null,rxLine='',logoAck=null;
+const enc=new TextEncoder(),dec=new TextDecoder();
+
+async function bleWrite(str){
+  if(!rxChar)return;
+  const data=enc.encode(str);
+  for(let i=0;i<data.length;i+=180){
+    const chunk=data.subarray(i,i+180);
+    if(rxChar.writeValueWithoutResponse)await rxChar.writeValueWithoutResponse(chunk);
+    else await rxChar.writeValue(chunk);
+  }
+}
+
+function handleBleLine(line){
+  if(line.startsWith('M:')){
+    try{
+      const r=JSON.parse(line.slice(2));
+      M=r.m;D=r;
+      if(r.rev && r.rev!=rev && !sending){rev=r.rev;bleWrite('DUMP\n');}
+      PF.forEach(f=>f());
+    }catch(e){}
+  }else if(line.startsWith('DUMP:')){
+    try{
+      const j=JSON.parse(line.slice(5));
+      P=j.p;ST=j;$('#nm').textContent=j.name||'IMP AUDIO';upd();gr();
+    }catch(e){}
+  }else if(line.startsWith('MSG:')){
+    msg(line.slice(4));
+  }else if(line==='LNEXT'){
+    if(logoAck){logoAck();logoAck=null;}
+  }
+}
+
+$('#bleBtn').onclick=async()=>{
+  if(bleDev && bleDev.gatt.connected){bleDev.gatt.disconnect();return;}
+  try{
+    $('#nm').textContent='MENCARI BLE...';
+    bleDev=await navigator.bluetooth.requestDevice({filters:[{services:[NUS_SVC]}]});
+    bleDev.addEventListener('gattserverdisconnected',()=>{
+      rxChar=null;$('#bleBtn').classList.remove('on');$('#bleBtn').textContent='CONNECT BLE';$('#nm').textContent='DISCONNECTED';
+    });
+    const srv=await bleDev.gatt.connect();
+    const svc=await srv.getPrimaryService(NUS_SVC);
+    rxChar=await svc.getCharacteristic(NUS_RX);
+    txChar=await svc.getCharacteristic(NUS_TX);
+    await txChar.startNotifications();
+    txChar.addEventListener('characteristicvaluechanged',e=>{
+      rxLine+=dec.decode(e.target.value);
+      let idx;
+      while((idx=rxLine.indexOf('\n'))>=0){
+        const l=rxLine.slice(0,idx).trim();
+        rxLine=rxLine.slice(idx+1);
+        if(l)handleBleLine(l);
+      }
+    });
+    $('#bleBtn').classList.add('on');$('#bleBtn').textContent='CONNECTED';$('#nm').textContent='TERHUBUNG';
+    await bleWrite('DUMP\n');
+  }catch(e){
+    $('#nm').textContent='BATAL / GAGAL BLE';
+  }
+};
+
+const upd=()=>U.forEach(f=>f()),gr=()=>GR.forEach(f=>f()),K=c=>c<2?'i'+c+'.':'o'+(c-1)+'.';
+const pfx=p=>+P[p+'fx']||FR[+P[p+'fi']||18];
+const fq=f=>f>=1000?(f/1000).toFixed(2)+' kHz':f.toFixed(f<100?1:0)+' Hz';
+const msg=t=>{$('#nm').textContent=t;setTimeout(()=>$('#nm').textContent=rxChar?(ST.name||'TERHUBUNG'):'DISCONNECTED',2500)};
+async function pump(){
+  if(sending||!rxChar)return;
+  sending=1;
+  while(Object.keys(pend).length>0){
+    const batch=pend;pend={};
+    const body=Object.entries(batch).map(([k,v])=>k+'='+v).join('&')+'\n';
+    try{await bleWrite(body);}catch(e){}
+  }
+  sending=0;
+}
+function put(k,v){P[k]=v;pend[k]=v;pump();gr()}
+function sld(p,lb,k,mn,mx,st,fm){const r=E('div','r'),i=E('input'),o=E('output');i.type='range';i.min=mn;i.max=mx;i.step=st;r.append(E('label','',lb),i,o);
+ i.oninput=()=>{put(k,+i.value);o.textContent=fm(+i.value)};U.push(()=>{i.value=P[k]||0;o.textContent=fm(+(P[k]||0))});p.append(r)}
+function pf(t){t=String(t).trim().toLowerCase().replace(',','.').replace(/\s/g,'');const m=t.match(/^([0-9]*\.?[0-9]+)(k|khz|hz)?$/);if(!m)return NaN;let v=parseFloat(m[1]);if(m[2]&&m[2][0]=='k')v*=1000;return v}
+function fed(o,get,set,lo,rd){lo=lo||20;rd=rd||(x=>Math.round(x*10)/10);o.style.cursor='text';o.onclick=()=>{const n=document.createElement('input');n.type='text';n.inputMode='decimal';n.value=String(get());n.style.cssText='width:78px;text-align:right;font:700 13px ui-monospace,monospace;background:#000;color:#fff;border:1px solid var(--a);border-radius:4px;padding:5px';let done=0;const end=ok=>{if(done)return;done=1;if(ok){const v=pf(n.value);if(!isNaN(v))set(Math.min(20000,Math.max(lo,rd(v))))}n.replaceWith(o)};n.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();end(1)}else if(e.key=='Escape')end(0)};n.onblur=()=>end(1);o.replaceWith(n);n.focus();n.select()}}
+function lsl(p,lb,k,lo,hf){lo=lo||20;const LR=Math.log(20000/lo),rd=f=>f>=100?Math.round(f):hf?Math.round(f*2)/2:Math.round(f*10)/10;const r=E('div','r'),i=E('input'),o=E('output');i.type='range';i.min=0;i.max=1000;r.append(E('label','',lb),i,o);
+ i.oninput=()=>{let f=rd(lo*Math.exp(LR*i.value/1000));put(k,f);o.textContent=fq(f)};
+ U.push(()=>{let v=+(P[k]||1000);i.value=1000*Math.log(v/lo)/LR;o.textContent=fq(v)});
+ fed(o,()=>P[k]||1000,v=>{put(k,v);i.value=1000*Math.log(v/lo)/LR;o.textContent=fq(v)},lo,hf?rd:null);p.append(r)}
+function tog(p,lb,k,c){const b=E('button','btn '+(c||''),lb);b.onclick=()=>{put(k,+P[k]?0:1);u1()};const u1=()=>b.classList.toggle('on',!!+P[k]);U.push(u1);p.append(b)}
+function seg(p,k,o){const bs=o.map((t,i)=>{const b=E('button','btn',t);b.onclick=()=>{put(k,i);u1()};p.append(b);return b});const u1=()=>bs.forEach((b,i)=>b.classList.toggle('on',i==+(P[k]||0)));U.push(u1)}
+function mt(p,i,lb){
+ const d=E('div','mt',(lb?'<span class=l>'+lb+'</span>':'')+
+  '<div class=box><div class=leds>'+'<i></i>'.repeat(24)+'</div>'+
+  '<div class=scl><span>-45</span><span>-30</span><span>-18</span><span>-12</span><span>-6</span><span>-3</span><span>0</span></div></div>'+
+  '<span>--</span>');
+ p.append(d);
+ const leds=[...d.querySelectorAll('.leds i')],s=d.lastChild;
+ let lastTxt='',lastLit=-1,lastPk=-1;
+ VU.push(()=>{
+  const v=vCur[i],h=vPk[i];
+  const norm=v<=-50?0:Math.min(1,Math.pow(Math.max(0,(v+50)/50),0.78));
+  const normPk=h<=-50?-1:Math.min(1,Math.pow(Math.max(0,(h+50)/50),0.78));
+  const lit=Math.round(norm*24);
+  const pkIdx=normPk>0?Math.min(23,Math.round(normPk*24)-1):-1;
+  if(lit!==lastLit || pkIdx!==lastPk){
+   for(let k=0;k<24;k++){
+    if(k===pkIdx && pkIdx>=lit)leds[k].className='pk';
+    else if(k<lit)leds[k].className=k>=20?'r':(k>=15?'y':'g');
+    else leds[k].className='';
+   }
+   lastLit=lit;lastPk=pkIdx;
+  }
+  const txt=v<=-49?'--':(v>=-0.5?'CLIP':v.toFixed(0));
+  if(txt!==lastTxt){s.textContent=txt;s.style.color=v>=-0.5?'#ff3b3b':(v>=-6?'#ffc531':'#cfe4f8');lastTxt=txt;}
+ });
+}
+(function vuLoop(){
+ const now=performance.now();
+ for(let i=0;i<6;i++){
+  const target=M[i]??-90;
+  if(target>=vCur[i])vCur[i]=target;
+  else vCur[i]=Math.max(-90,vCur[i]-1.15);
+  if(vCur[i]>=vPk[i]){vPk[i]=vCur[i];vHold[i]=now+700;}
+  else if(now>vHold[i]){vPk[i]=Math.max(vCur[i],vPk[i]-0.75);}
+ }
+ for(let i=0;i<VU.length;i++)VU[i]();
+ requestAnimationFrame(vuLoop);
+})();
+function bq(t,f,Q,g){f=Math.min(Math.max(f,8),21600);const w=2*Math.PI*f/48000,s=Math.sin(w),c=Math.cos(w),al=s/(2*Q);let b0,b1,b2,a0,a1,a2;
+ if(t==0){b0=(1-c)/2;b1=1-c;b2=b0;a0=1+al;a1=-2*c;a2=1-al}else if(t==1){b0=(1+c)/2;b1=-(1+c);b2=b0;a0=1+al;a1=-2*c;a2=1-al}
+ else{const A=Math.pow(10,g/40);b0=1+al*A;b1=-2*c;b2=1-al/A;a0=1+al/A;a1=-2*c;a2=1-al/A}return[b0/a0,b1/a0,b2/a0,a1/a0,a2/a0]}
+function mag(q,f){const w=2*Math.PI*f/48000,c1=Math.cos(w),s1=Math.sin(w),c2=Math.cos(2*w),s2=Math.sin(2*w);
+ const nr=q[0]+q[1]*c1+q[2]*c2,ni=-(q[1]*s1+q[2]*s2),dr=1+q[3]*c1+q[4]*c2,di=-(q[3]*s1+q[4]*s2);return Math.sqrt((nr*nr+ni*ni)/(dr*dr+di*di)+1e-12)}
+function xoQ(k,x){const on=+P[k+x+'.on'],ty=+P[k+x+'.type'],sl=+P[k+x+'.slope'],f=+(P[k+x+'.f']||1000),t=x=='lp'?0:1;if(!on)return[];
+ if(ty==0){if(sl==0)return[bq(t,f,.5,0)];const q=BW[sl==1?0:1];return q.concat(q).map(z=>bq(t,f,z,0))}return(ty==1?BW:BE)[sl].map(z=>bq(t,f,z,0))}
+function xoFn(k){const s=xoQ(k,'hp').concat(xoQ(k,'lp'));return f=>s.reduce((m,q)=>m*mag(q,f),1)}
+function peqFn(k){const s=[];for(let b=0;b<9;b++){const p=k+'p'+b+'.';if(+P[p+'en']&&Math.abs(+(P[p+'g']||0))>=.05)s.push(bq(2,pfx(p),+(P[p+'q']||1.4),+(P[p+'g']||0)))}return f=>s.reduce((m,q)=>m*mag(q,f),1)}
+function peqPts(k){const a=[];for(let b=0;b<9;b++){const p=k+'p'+b+'.';if(+P[p+'en'])a.push({f:pfx(p),g:+(P[p+'g']||0),c:BC[b],s:b==bd})}return a}
+function plot(cv,fn,lo,hi,pts,col){const x=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2;x.fillStyle='#06182b';x.fillRect(0,0,W,H);
+ const X=f=>Math.log(f/20)/Math.log(1000)*(W-1),Y=d=>(hi-Math.min(hi,Math.max(lo,d)))/(hi-lo)*(H-8)+4;x.strokeStyle='#16456f';x.lineWidth=1;
+ [50,100,200,500,1e3,2e3,5e3,1e4].forEach(f=>{x.beginPath();x.moveTo(X(f),0);x.lineTo(X(f),H);x.stroke()});x.beginPath();x.moveTo(0,Y(0));x.lineTo(W,Y(0));x.stroke();
+ x.strokeStyle=col;x.lineWidth=3.5;x.beginPath();for(let i=0;i<W;i+=3){const f=20*Math.pow(1000,i/(W-1)),y=Y(20*Math.log10(fn(f)));i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
+ pts.forEach(p=>{x.fillStyle=p.c;x.beginPath();x.arc(X(p.f),Y(p.g),p.s?11:7,0,7);x.fill()})}
+
+function plotDyn(cv,k,isLim,out,chIdx){
+ const x=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2;
+ x.fillStyle='#06182b';x.fillRect(0,0,W,H);
+ const X=d=>((d+90)/90)*(W-24)+16,Y=d=>H-16-((d+90)/90)*(H-24);
+ x.strokeStyle='#16456f';x.lineWidth=1;
+ [-80,-60,-40,-20,0].forEach(d=>{x.beginPath();x.moveTo(X(d),8);x.lineTo(X(d),H-16);x.stroke();x.beginPath();x.moveTo(16,Y(d));x.lineTo(W-8,Y(d));x.stroke()});
+ x.strokeStyle='#2b5876';x.setLineDash([6,6]);x.beginPath();x.moveTo(X(-90),Y(-90));x.lineTo(X(0),Y(0));x.stroke();x.setLineDash([]);
+ const on=+P[k+(isLim?'lim.on':'gate.on')],thr=+(P[k+(isLim?'lim.thr':'gate.thr')]||(isLim?-10:-70));
+ const rat=Math.max(1,+(P[k+'lim.rat']||4)),knee=(isLim&&!out)?Math.max(0,+(P[k+'lim.knee']||0)):0,mk=(isLim&&!out)?+(P[k+'lim.mk']||0):0;
+ x.strokeStyle=on?(isLim?'#35e07a':'#ffc531'):'#5c6b7e';x.lineWidth=4;x.beginPath();
+ for(let d=-90;d<=0;d+=1){
+  let o=d;
+  if(on){
+   if(isLim){const ov=d-thr;let gr=0;if(knee>.1&&ov>-knee*.5&&ov<knee*.5){const z=ov+knee*.5;gr=((1/rat)-1)*(z*z)/(2*knee)}else if(ov>=knee*.5){gr=((1/rat)-1)*ov}o=d+gr+mk}
+   else if(d<thr){o=thr+(d-thr)*4}
+  }
+  o=Math.min(0,Math.max(-90,o));d==-90?x.moveTo(X(d),Y(o)):x.lineTo(X(d),Y(o));
+ }
+ x.stroke();
+ x.strokeStyle='#ff505088';x.lineWidth=2;x.beginPath();x.moveTo(X(thr),8);x.lineTo(X(thr),H-16);x.stroke();
+ const lv=Math.min(0,Math.max(-90,M[chIdx]||-90));
+ if(lv>-89){
+  let lo=lv;
+  if(on){
+   if(isLim){const ov=lv-thr;let gr=0;if(knee>.1&&ov>-knee*.5&&ov<knee*.5){const z=ov+knee*.5;gr=((1/rat)-1)*(z*z)/(2*knee)}else if(ov>=knee*.5){gr=((1/rat)-1)*ov}lo=lv+gr+mk}
+   else if(lv<thr){lo=thr+(lv-thr)*4}
+  }
+  lo=Math.min(0,Math.max(-90,lo));x.fillStyle='#fff';x.beginPath();x.arc(X(lv),Y(lo),8,0,7);x.fill();
+ }
+ x.fillStyle='#7fd8ff';x.font='bold 20px sans-serif';x.fillText('THR '+thr+'dB',X(thr)+6,26);
+}
+
+function mix(m){let c=E('div','c','<div class=t>INPUT</div>');mt(c,0,'A');mt(c,1,'B');m.append(c);
+ for(let o=0;o<4;o++){const k='o'+(o+1)+'.';c=E('div','c','<div class=t>OUT '+(o+1)+'<button class=btn>EDIT</button></div>');c.querySelector('button').onclick=()=>{ch=o+2;bd=0;go(1);scrollTo(0,0)};
+  const s=E('div','sg');seg(s,k+'src',['A','B','A+B']);tog(s,'MUTE',k+'mute','m');tog(s,'FASE',k+'inv');c.append(s);mt(c,o+2);
+  sld(c,'GAIN',k+'gain',-12,12,.5,v=>v.toFixed(1)+' dB');m.append(c)}}
+
+function chan(m){
+ const cs=E('div','sg');['IN A','IN B','OUT 1','OUT 2','OUT 3','OUT 4'].forEach((n,i)=>{const b=E('button','btn'+(i==ch?' on':''),n);b.onclick=()=>{ch=i;bd=0;go(1)};cs.append(b)});m.append(cs);
+ const k=K(ch),o=ch-2,out=ch>1,j=out?o:4+ch;let c=E('div','c','<div class=t>GAIN</div>'),s;mt(c,ch);
+ if(out){s=E('div','sg');seg(s,k+'src',['IN A','IN B','A+B']);c.append(s)}
+ sld(c,'GAIN',k+'gain',-12,12,.5,v=>v.toFixed(1)+' dB');s=E('div','sg');tog(s,'MUTE',k+'mute','m');tog(s,'FASE',k+'inv');c.append(s);m.append(c);
+
+ if(!out){
+  c=E('div','c','<div class=t>SUB-HARMONIC SYNTH</div>');
+  s=E('div','sg');tog(s,'AKTIF (ON)',k+'sub.on');c.append(s);
+  sld(c,'LEVEL',k+'sub.lvl',0,100,1,v=>v.toFixed(0)+' %');
+  sld(c,'FREQ',k+'sub.f',50,120,5,v=>v.toFixed(0)+' Hz');
+  m.append(c);
+ }
+
+ if(out){c=E('div','c','<div class=t>X-OVER</div>');const cv=E('canvas');c.append(cv);GR.push(()=>plot(cv,xoFn(k),-36,6,[],'#9be3ff'));
+  [['hp','HPF'],['lp','LPF']].forEach(([x,n])=>{const kk=k+x+'.';s=E('div','sg');s.append(E('b','',n+' '));tog(s,'ON',kk+'on');seg(s,kk+'type',['Linkw-R','Butter','Bessel']);c.append(s);
+   s=E('div','sg');seg(s,kk+'slope',['12 dB','24 dB','48 dB']);c.append(s);lsl(c,'FREQ',kk+'f')});m.append(c)}
+
+ c=E('div','c','<div class=t>PEQ 9 BAND</div>');const cv=E('canvas');c.append(cv);GR.push(()=>plot(cv,peqFn(k),-15,15,peqPts(k),'#9be3ff'));
+ s=E('div','sg');for(let i=0;i<9;i++){const b=E('button','btn'+(i==bd?' on':''),i+1);b.style.borderColor=BC[i];b.onclick=()=>{bd=i;go(1)};s.append(b)}c.append(s);
+ const kb=k+'p'+bd+'.';s=E('div','sg');tog(s,'AKTIF',kb+'en');c.append(s);
+ lsl(c,'FREQ',kb+'fx',16,1);sld(c,'GAIN',kb+'g',-15,15,.5,v=>v.toFixed(1)+' dB');sld(c,'Q',kb+'q',.4,12,.1,v=>v.toFixed(1));m.append(c);
+
+ if(out){c=E('div','c','<div class=t>DELAY</div>');sld(c,'DELAY',k+'dly',0,300,.1,v=>v.toFixed(1)+' ms');const cm=E('div','w');c.append(cm);U.push(()=>cm.textContent='Jarak: '+((+(P[k+'dly']||0))*34.3).toFixed(1)+' cm');m.append(c)}
+
+ [['LIMITER','lim.','l'],['GATE','gate.','t']].forEach(([n,q,a])=>{
+  const g=q=='lim.',kk=k+q,sp=E('span','w');
+  c=E('div','c','<div class=t>'+(g&&!out?'KOMPRESOR':n)+'</div>');c.firstChild.append(sp);
+  const dcv=E('canvas');dcv.style.height='125px';c.append(dcv);
+  const drawD=()=>plotDyn(dcv,k,g,out,ch);
+  GR.push(drawD);PF.push(()=>{sp.textContent=D[a]?'GR '+(+D[a][j]||0).toFixed(1)+' dB':'';drawD()});
+  s=E('div','sg');tog(s,'ON',kk+'on');c.append(s);
+  sld(c,'THRESH',kk+'thr',g?(out?-40:-60):-90,g?0:-20,g?.5:1,v=>v+' dB');
+  if(g)sld(c,'RATIO',kk+'rat',1,20,.5,v=>v+':1');
+  if(g&&!out){sld(c,'KNEE',kk+'knee',0,12,1,v=>v+' dB');sld(c,'MAKEUP',kk+'mk',0,18,.5,v=>v+' dB')}
+  sld(c,'ATTACK',kk+'att',.1,100,.1,v=>v.toFixed(1)+' ms');
+  sld(c,'RELEASE',kk+'rel',10,2000,5,v=>v+' ms');
+  m.append(c);
+ });
+}
+function sig(m){let c=E('div','c','<div class=t>TEST SIGNAL</div><div class=w>Kecilkan volume amplifier dulu! Otomatis mati setelah 30 detik.</div>'),s=E('div','sg');
+ seg(s,'gen',['OFF','WHITE','PINK']);c.append(s);sld(c,'LEVEL','genl',-60,0,1,v=>v+' dB');m.append(c);
+ c=E('div','c','<div class=t>RTA 16 BAND</div>');const cv=E('canvas');cv.style.height='190px';c.append(cv);m.append(c);
+ PF.push(()=>{const x=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=380;x.fillStyle='#06182b';x.fillRect(0,0,W,H);
+  R.forEach((v,i)=>{const q=Math.min(1,Math.max(0,(v+90)/90)),w=W/16;for(let s=0,n=Math.floor(q*(H-30)/12);s<n;s++){const f=(s+1)*12/(H-30);x.fillStyle=f>.85?'#ff3b3b':f>.6?'#ffc531':'#35e07a';x.fillRect(i*w+3,H-18-(s+1)*12+2,w-6,9)}});
+  x.fillStyle='#7fb6e6';x.font='22px sans-serif';x.fillText('25',4,H-2);x.fillText('1k',W/2-10,H-2);x.fillText('18k',W-44,H-2)})}
+
+function sys(m){
+ let c=E('div','c','<div class=t>PRESET</div>');
+ for(let i=0;i<5;i++){const r=E('div','r'),st=E('output'),a=E('button','btn','Panggil'),b=E('button','btn','Simpan');st.style.cssText='flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';r.append(E('label','','SLOT '+(i+1)),st,a,b);
+  a.onclick=()=>bleWrite('PRE:load:'+(i+1)+'\n');b.onclick=()=>{if(confirm('Timpa slot '+(i+1)+'?'))bleWrite('PRE:save:'+(i+1)+'\n')};c.append(r);
+  U.push(()=>{st.textContent=(ST.names&&ST.names[i])||(ST.slots[i]?'TERISI':'KOSONG');st.style.color=ST.slots[i]?'#35e07a':''})}
+ m.append(c);
+
+ c=E('div','c','<div class=t>LOGO BOOTING LCD (160x128)</div><div class=w>Pilih gambar dari galeri HP, lalu tekan Kirim ke LCD via Bluetooth.</div>');
+ const lb=E('div','lbox'),pv=E('canvas');pv.id='lprev';pv.width=160;pv.height=128;
+ const pctx=pv.getContext('2d');pctx.fillStyle='#000';pctx.fillRect(0,0,160,128);pctx.fillStyle='#7fd8ff';pctx.font='bold 12px sans-serif';pctx.fillText('PREVIEW 160x128',20,68);
+ const col=E('div');col.style.cssText='flex:1;min-width:130px;display:flex;flex-direction:column;gap:8px';
+ const bPick=E('button','btn','1. Pilih Gambar'),fi=E('input');fi.type='file';fi.accept='image/*';fi.style.display='none';
+ const bUp=E('button','btn on','2. Kirim ke LCD'),bRs=E('button','btn m','Hapus Logo');
+ let rgbBuf=null;
+ bPick.onclick=()=>fi.click();
+ fi.onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+   pctx.fillStyle='#000';pctx.fillRect(0,0,160,128);
+   pctx.drawImage(img,0,0,160,128);
+   const d=pctx.getImageData(0,0,160,128).data;
+   rgbBuf=new Uint8Array(160*128*2);
+   for(let i=0,j=0;i<d.length;i+=4,j+=2){
+    const c565=((d[i]&0xF8)<<8)|((d[i+1]&0xFC)<<3)|(d[i+2]>>3);
+    rgbBuf[j]=c565&0xFF;rgbBuf[j+1]=(c565>>8)&0xFF;
+   }
+   msg('Gambar siap dikirim!');
+  };
+  img.src=URL.createObjectURL(f);
+ };
+ bUp.onclick=async()=>{
+  if(!rxChar){alert('Hubungkan Bluetooth terlebih dahulu!');return}
+  if(!rgbBuf){alert('Tekan "1. Pilih Gambar" terlebih dahulu!');return}
+  const total=rgbBuf.length,chunk=256;
+  try{
+   for(let off=0,idx=0;off<total;off+=chunk,idx++){
+    const slice=rgbBuf.subarray(off,off+chunk);
+    let hex='';for(let b of slice)hex+=b.toString(16).padStart(2,'0');
+    const isLast=(off+chunk>=total);
+    const m=idx==0?'0':(isLast?'end':'1');
+    bUp.textContent='Kirim '+Math.round(((off+slice.length)/total)*100)+'%';
+    const ackP=new Promise(res=>{logoAck=res;setTimeout(res,250)});
+    await bleWrite('LOGO:'+m+':'+hex+'\n');
+    await ackP;
+   }
+   msg('Logo sukses tampil di LCD!');
+  }catch(e){msg('Gagal kirim logo BLE')}
+  bUp.textContent='2. Kirim ke LCD';
+ };
+ bRs.onclick=()=>{if(confirm('Kembalikan logo ke default?'))bleWrite('LOGO:reset\n')};
+ col.append(fi,bPick,bUp,bRs);lb.append(pv,col);c.append(lb);m.append(c);
+
+ c=E('div','c','<div class=t>TEMA LAYAR</div>');const s=E('div','sg');
+ TH.forEach((n,i)=>{const b=E('button','btn',n);b.onclick=()=>{ST.theme=i;bleWrite('SYS:theme='+i+'\n');upd()};s.append(b)});
+ U.push(()=>[...s.children].forEach((b,i)=>b.classList.toggle('on',i==ST.theme)));c.append(s);m.append(c);
+
+ c=E('div','c','<div class=t>MASTER & LINK STEREO</div>');
+ {let lastMs=0,tm2=0;const r2=E('div','r'),i2=E('input'),o2=E('output');i2.type='range';i2.min=-60;i2.max=0;i2.step=1;r2.append(E('label','','MASTER'),i2,o2);
+ const sho=()=>o2.textContent=+i2.value<=-60?'MUTE':i2.value+' dB';
+ const sendMs=()=>{lastMs=Date.now();bleWrite('SYS:master='+ST.ms+'\n')};
+ i2.oninput=()=>{ST.ms=+i2.value;sho();clearTimeout(tm2);if(Date.now()-lastMs>=35)sendMs();else tm2=setTimeout(sendMs,35)};
+ U.push(()=>{i2.value=ST.ms||0;sho()});c.append(r2);
+ const lg=E('div','sg');[['IN A/B',1],['OUT 1/2',2],['OUT 3/4',4]].forEach(([n,bit])=>{const b=E('button','btn','Link '+n);
+  b.onclick=()=>{ST.ln=(ST.ln|0)^bit;bleWrite('SYS:ln='+ST.ln+'\n');upd()};lg.append(b);U.push(()=>b.classList.toggle('on',!!((ST.ln|0)&bit)))});c.append(lg);m.append(c)}
+
+ c=E('div','c','<div class=t>SISTEM IMP AUDIO</div><div class=w>Firmware v'+(ST.fw||'1.10')+' | ESP32-S3 Web Bluetooth</div>');
+ const d=E('button','btn m on','Reset semua ke default');d.style.marginTop='10px';d.onclick=()=>{if(confirm('Reset default?'))bleWrite('RESET\n')};c.append(d);m.append(c);
+}
+
+const V=[mix,chan,sig,sys];
+function go(t){const y=scrollY;if(t!=null)tab=t;U=[];PF=[];GR=[];VU=[];$('#v').innerHTML='';V[tab]($('#v'));[...$('#nv').children].forEach((b,i)=>b.classList.toggle('on',i==tab));upd();gr();scrollTo(0,y)}
+['MIXER','KANAL','SINYAL','SISTEM'].forEach((n,i)=>{const b=E('button','',n);b.onclick=()=>{go(i);scrollTo(0,0)};$('#nv').append(b)});
+go(0);
+
+// Daftarkan Service Worker Offline otomatis agar tetap jalan tanpa internet
+if('serviceWorker' in navigator){
+  const swCode=`self.addEventListener('install',e=>e.waitUntil(caches.open('imp-dlms-v1').then(c=>c.addAll(['./']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+  const blob=new Blob([swCode],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+</script>
+</body>
+</html>
