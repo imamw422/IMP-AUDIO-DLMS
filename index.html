@@ -93,11 +93,22 @@ function handleBleLine(line){
       if(r.rev && r.rev!=rev && !sending){rev=r.rev;bleWrite('DUMP\n');}
       PF.forEach(f=>f());
     }catch(e){}
-  }else if(line.startsWith('DUMP:')){
+  }else if(line.startsWith('K:')){
+    const eq=line.indexOf('=');
+    if(eq>2){
+      const k=line.slice(2,eq);
+      const v=parseFloat(line.slice(eq+1));
+      P[k]=v;
+    }
+  }else if(line.startsWith('SYS:')){
     try{
-      const j=JSON.parse(line.slice(5));
-      P=j.p;ST=j;$('#nm').textContent=j.name||'IMP AUDIO';upd();gr();
+      const j=JSON.parse(line.slice(4));
+      Object.assign(ST,j);
+      $('#nm').textContent=ST.name||'IMP AUDIO';
     }catch(e){}
+  }else if(line==='SYNC_DONE'){
+    upd();gr();
+    msg('Data Sinkron 100%!');
   }else if(line.startsWith('MSG:')){
     msg(line.slice(4));
   }else if(line==='LNEXT'){
@@ -157,8 +168,23 @@ function lsl(p,lb,k,lo,hf){lo=lo||20;const LR=Math.log(20000/lo),rd=f=>f>=100?Ma
  i.oninput=()=>{let f=rd(lo*Math.exp(LR*i.value/1000));put(k,f);o.textContent=fq(f)};
  U.push(()=>{let v=+(P[k]||1000);i.value=1000*Math.log(v/lo)/LR;o.textContent=fq(v)});
  fed(o,()=>P[k]||1000,v=>{put(k,v);i.value=1000*Math.log(v/lo)/LR;o.textContent=fq(v)},lo,hf?rd:null);p.append(r)}
-function tog(p,lb,k,c){const b=E('button','btn '+(c||''),lb);b.onclick=()=>{put(k,+P[k]?0:1);u1()};const u1=()=>b.classList.toggle('on',!!+P[k]);U.push(u1);p.append(b)}
-function seg(p,k,o){const bs=o.map((t,i)=>{const b=E('button','btn',t);b.onclick=()=>{put(k,i);u1()};p.append(b);return b});const u1=()=>bs.forEach((b,i)=>b.classList.toggle('on',i==+(P[k]||0)));U.push(u1)}
+function tog(p,lb,k,c){
+  const b=E('button','btn '+(c||''),lb);
+  const u1=()=>b.classList.toggle('on',Number(P[k]||0)===1);
+  b.onclick=()=>{put(k,Number(P[k]||0)===1?0:1);u1()};
+  U.push(u1);
+  p.append(b);
+}
+function seg(p,k,o){
+  const bs=o.map((t,i)=>{
+    const b=E('button','btn',t);
+    b.onclick=()=>{put(k,i);u1()};
+    p.append(b);
+    return b;
+  });
+  const u1=()=>bs.forEach((b,i)=>b.classList.toggle('on',i===Number(P[k]||0)));
+  U.push(u1);
+}
 function mt(p,i,lb){
  const d=E('div','mt',(lb?'<span class=l>'+lb+'</span>':'')+
   '<div class=box><div class=leds>'+'<i></i>'.repeat(24)+'</div>'+
@@ -386,7 +412,7 @@ go(0);
 
 // Daftarkan Service Worker Offline otomatis agar tetap jalan tanpa internet
 if('serviceWorker' in navigator){
-  const swCode=`self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open('imp-dlms-v2').then(c=>c.addAll(['./'])))});self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+  const swCode=`self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open('imp-dlms-v3').then(c=>c.addAll(['./'])))});self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
   const blob=new Blob([swCode],{type:'application/javascript'});
   navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
 }
